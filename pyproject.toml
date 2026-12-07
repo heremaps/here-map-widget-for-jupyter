@@ -1,17 +1,15 @@
 [build-system]
 requires = [
-    "hatchling",
-    "hatch-requirements-txt",
-    "jupyterlab>=4.0.0,==4.*",
+    "setuptools>=82.0.1",
+    "wheel",
 ]
-build-backend = "hatchling.build"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "here-map-widget-for-jupyter"
-dynamic = ["version", "dependencies", "optional-dependencies"]
 description = "A widget that enables you to use HERE Maps API for JavaScript in Jupyter Notebook."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license-files = ["LICENSE"]
 authors = [
     { name = "HERE Europe B.V." },
@@ -24,108 +22,159 @@ keywords = [
 ]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
+    "Environment :: WebAssembly :: Emscripten",
     "Framework :: IPython",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+    "aiohttp",
+    "anywidget",
+    "ipywidgets",
+    "orjson",
+]
+dynamic = ["version"]
+
+[tool.setuptools.dynamic]
+version = {attr = "here_map_widget.__about__.__version__"}
+
+[project.optional-dependencies]
+contrib = [
+    "branca",
+    "duckdb",
+    "geopandas",
+    "numpy",
+    "overturemaps",
+    "polars",
+    "pyarrow",  # to be removed
+    "shapely",
+    "xyzservices",
+]
+# To decode HERE Map Content (catalog rib-2) partitions, which are protobuf; see examples/here_map_content/rib2.py and sections.py.
+hmc = [
+    "protobuf>=5",
+]
+contrib-xeus = [
+    "branca",
+    "geopandas",
+    "numpy",
+    "overturemaps",
+    "shapely",
+    "xyzservices",
+]
+migration = [
+    "folium",
+    "ipyleaflet",
+    "plotly",
+]
+dev = [
+    "ipykernel",
+    "build",
+    "bumpver",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-base-url",  # stops pytest-playwright's deprecated base_url fallback fixture
+    "pytest-cov",
+    "pytest-playwright",
+    "pytest-xdist",
+    "ruff",
+    "twine",
+    "wheel"
+]
+docs = [
+    "sphinx",
+    "sphinx_rtd_theme",
+    "sphinx-autodoc-typehints",
+]
+lab = [
+    "ipykernel",
+    "jupyterlab",
+    "marimo",  # tests/browser/test_marimo_playwright.py
+]
+pyodide_notebook_build = [
+  # jl-forge is installed by scripts/pyodide.sh, from JLFORGE_INDEX when set.
+  "jupyter_server",
+  # "notebook",  # Do not add the notebook package
+  "jupyterlab_server",
+  "jupyterlite-core",
+  "jupyterlite-pyodide-kernel",
+  "libarchive-c",
 ]
 
 [project.urls]
-Documentation = "https://here-map-widget-for-jupyter.readthedocs.io/en/latest/"
+Documentation = "https://heremaps.github.io/here-map-widget-for-jupyter/docs/index.html"
 Issues = "https://github.com/heremaps/here-map-widget-for-jupyter/issues"
 Source = "https://github.com/heremaps/here-map-widget-for-jupyter"
 
-[tool.hatch.version]
-path = "here_map_widget/__about__.py"
+[tool.setuptools]
+include-package-data = true
 
-[tool.hatch.metadata.hooks.requirements_txt]
-files = ["requirements.txt"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
-[tool.hatch.metadata.hooks.requirements_txt.optional-dependencies]
-docs = ["docs/requirements.txt"]
-
-
-[tool.hatch.build.targets.sdist]
-exclude = [
-    ".github",
+[tool.setuptools.package-data]
+"here_map_widget" = [
+    "js/*.js",
+    "js/*.mjs",
 ]
 
-[tool.hatch.build.targets.wheel]
-packages = ["here_map_widget"]
-
-[tool.hatch.build.targets.wheel.shared-data]
-"here_map_widget/nbextension" = "share/jupyter/nbextensions/@here/map-widget-for-jupyter"
-"here_map_widget/labextension" = "share/jupyter/labextensions/@here/map-widget-for-jupyter"
-"./map-widget-for-jupyter.json" = "etc/jupyter/nbconfig/notebook.d/map-widget-for-jupyter.json"
-
-
-[tool.hatch.build.hooks.jupyter-builder]
-ensured-targets = [
-    "here_map_widget/nbextension/index.js",
-    "here_map_widget/labextension/package.json",
-]
-dependencies = [
-    "hatch-jupyter-builder>=0.9.1",
-]
-build-function = "hatch_jupyter_builder.npm_builder"
-
-[tool.hatch.build.hooks.jupyter-builder.build-kwargs]
-path = "js"
-build_cmd = "build:extensions"
-npm = [
-    "yarn",
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+testpaths = ["tests"]
+pythonpath = ["src", "scripts"]
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "example_notebooks: runs every notebook of examples/ in JupyterLab (slow; tests/browser)",
+    "online: needs HERE's live services or real data; skipped when BROWSER_TEST_MODE=offline (tests/browser)",
 ]
 
+[tool.coverage.run]
+source = ["src"]
 
+[tool.coverage.report]
+omit = []
 
-[tool.hatch.envs.default]
-dependencies = ["pyclean"]
+[tool.ruff]
+line-length = 120
+exclude = ["*.ipynb"]
 
-[tool.hatch.envs.default.scripts]
-clean-all = [
-    "cd js && yarn run cleanAll",
-    "pip uninstall -y here-map-widget-for-jupyter",
-    "pyclean . --erase js/node_modules/**/* js/node_modules/ --yes --verbose",
-    "pyclean . --debris --verbose",
+[tool.ruff.lint.isort]
+combine-as-imports = true
+
+[tool.ruff.lint.per-file-ignores]
+# marimo apps: a cell shows its last expression, and each cell ends with a return of the names it defines.
+"tests/browser/marimo/*.py" = ["B018", "PLR1711"]
+
+[bumpver]
+current_version = "3.0.0a14"
+version_pattern = "MAJOR.MINOR.PATCH[PYTAGNUM]"
+commit_message = "bump version {old_version} -> {new_version}"
+commit = true
+tag = true
+push = true
+
+[bumpver.file_patterns]
+"pyproject.toml" = [
+    '^current_version = "{version}"',
 ]
-clean-all-dry = [
-    "echo \"cd js && yarn run cleanAll\"",
-    "echo \"pip uninstall -y here-map-widget-for-jupyter\"",
-    "pyclean . --erase js/node_modules/**/* js/node_modules/ --yes --verbose --dry-run",
-    "pyclean . --debris --verbose --dry-run",
+"src/here_map_widget/__about__.py" = [
+    '__version__ = "{version}"'
+]
+"README.md" = [
+    '^Package version: `{version}`$'
 ]
 
-[tool.hatch.envs.lint]
-detached = true
-dependencies = [
-    "black[jupyter]",
-    "isort",
-]
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
 
-[tool.hatch.envs.lint.scripts]
-reformat = [
-    "black {args:.}",
-    "isort --atomic {args:.}",
-]
-check = [
-    "isort --check --diff {args:.}",
-    "black --diff --check {args:.}",
-]
-
-[tool.black]
-line-length = 99
-
-[tool.isort]
-line_length = 90
-multi_line_output = 3
-include_trailing_comma = "True"
-force_grid_wrap = 0
-use_parentheses = "True"

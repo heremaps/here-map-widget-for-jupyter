@@ -2,6 +2,27 @@ CHANGELOG
 =========
 
 
+here-map-widget-for-jupyter 3.0.0 (unreleased)
+----------------------------------------------
+
+- Rewritten on `anywidget <https://anywidget.dev/>`_ and version 3.2 of the HERE Maps API for JavaScript, loaded
+  from HERE's CDN. Earlier versions bundled version 3.1.
+- Runs in JupyterLab, Jupyter Notebook and JupyterLite (Pyodide and xeus-python kernels), on Python 3.11 to 3.15.
+- The API key, and the OAuth credentials of the HERE platform, are read from a ``credentials.properties`` file or
+  from environment variables.
+- Some 1.x classes and controls are removed or replaced.
+
+The "What's new in 3.0.0" page of the documentation lists the new features, and "Migration guide: 1.x to
+3.0.0" the changes to existing code.
+
+here-map-widget-for-jupyter 1.1.3 (2021-10-25)
+----------------------------------------------
+
+- Added ``Map.save`` to write a map to an HTML file.
+- Added support for Google Colab, which needs its custom widget manager.
+- Fixed the ``hover_style`` of GeoJSON layers on features that cannot be styled.
+
+
 here-map-widget-for-jupyter 1.1.2 (2021-08-19)
 ----------------------------------------------
 

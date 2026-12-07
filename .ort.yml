@@ -12,7 +12,7 @@ excludes:
     comment: "Optional dependencies only used for development / testing."
   - pattern: "scripts/**"
     reason: "DOCUMENTATION_OF"
-    comment: "Directory is only used for generating documentation for gitlab pages."
+    comment: "Directory is only used for generating documentation for the documentation site."
   scopes:
   - pattern: "devDependencies"
     reason: "DEV_DEPENDENCY_OF"

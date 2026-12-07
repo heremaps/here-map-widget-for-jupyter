@@ -3,14 +3,14 @@ name: Tests
 on:
   push:
     branches:
-    - master
+      - master
   pull_request:
     branches:
       - master
+  workflow_dispatch:
 
-defaults:
-  run:
-    shell: bash -l {0}
+permissions:
+  contents: read
 
 jobs:
   run:
@@ -20,55 +20,97 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        python-version: [3.12]
-        yarn-version: [1.22.22]
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
 
-    - name: Setup conda
-      uses: conda-incubator/setup-miniconda@v3
+    - name: Setup Python
+      uses: actions/setup-python@v5
       with:
-        mamba-version: "*"
-        channels: conda-forge,defaults
-
-    - name: Mamba install dependencies
-      run: mamba install python=${{ matrix.python-version }} pip nodejs yarn=${{ matrix.yarn-version }}
-
-    - name: Mamba install JupyterLab 4
-      run: mamba install jupyterlab=4.4.3 ipywidgets=8.1.7
+        python-version: ${{ matrix.python-version }}
 
     - name: Install here-map-widget-for-jupyter
-      run: |
-        npm config set @here:registry https://repo.platform.here.com/artifactory/api/npm/maps-api-for-javascript
-        pip install .[docs]
-
-    - name: Check installation files
-      run: |
-        echo "CONDA_PREFIX=$CONDA_PREFIX"
-        test -d $CONDA_PREFIX/share/jupyter/nbextensions/@here/map-widget-for-jupyter
-        test -f $CONDA_PREFIX/share/jupyter/nbextensions/@here/map-widget-for-jupyter/extension.js
-        test -f $CONDA_PREFIX/share/jupyter/nbextensions/@here/map-widget-for-jupyter/index.js
-        test -d $CONDA_PREFIX/share/jupyter/labextensions/@here/map-widget-for-jupyter
-        test -f $CONDA_PREFIX/share/jupyter/labextensions/@here/map-widget-for-jupyter/package.json
+      run: pip install -e '.[dev,docs,contrib]'
 
     - name: Lint check
-      run: |
-        pip install hatch
-        hatch run lint:check
+      run: ruff check src tests scripts && ruff format src tests scripts --check
 
     - name: Import check
       run: python -c 'import here_map_widget'
 
+    - name: Credentials placeholder check
+      run: python -m scripts.check_credentials --placeholder-only
+
+    # tests/browser needs a HERE API key and a Playwright browser: run it locally.
+    - name: Run tests
+      run: |
+        coverage run -m pytest --ignore tests/browser
+        coverage report -m
+
     - name: Build the package (Only on Linux for saving time)
       if: matrix.os == 'ubuntu-latest'
-      run: hatch build
+      run: |
+        pip install build
+        python -m build
 
     - name: Build docs (Only on Linux for saving time)
       if: matrix.os == 'ubuntu-latest'
-      env:
-        XYZ_TOKEN: ${{ secrets.XYZ_TOKEN }}
-        LS_API_KEY: ${{ secrets.LS_API_KEY }}
-      run: |
-        cd docs
-        make html
+      run: sphinx-build -b html docs/source docs/build/html
+
+  # The JupyterLite sites (xeus-python and Pyodide) and the docs. Heavy (it solves an
+  # emscripten environment), so it runs on pushes and manual dispatches, not on pull requests.
+  pages-build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      # https://github.com/mamba-org/setup-micromamba
+      # https://github.com/actions/upload-pages-artifact
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+
+      - name: Install micromamba
+        uses: mamba-org/setup-micromamba@v3
+
+      - name: Build the JupyterLite sites
+        run: scripts/lite-build.sh
+
+      - name: Build the docs
+        run: uv run --extra docs sphinx-build -b html docs/source workspace/public/docs
+
+      - name: Collect the site
+        run: mv workspace/public public
+
+      # The build uses no secret. This step alone gets the repository's, to check that none of them, and no
+      # credentials file but a placeholder, is in the site before it is published.
+      - name: Check the site holds no credential
+        env:
+          LS_API_KEY: ${{ secrets.LS_API_KEY }}
+          XYZ_TOKEN: ${{ secrets.XYZ_TOKEN }}
+        run: python3 -m scripts.check_credentials --site public
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  deploy:
+    needs: pages-build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    steps:
+      # https://github.com/actions/deploy-pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
