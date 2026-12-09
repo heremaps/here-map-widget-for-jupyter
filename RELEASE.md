@@ -5,14 +5,12 @@ This document describes the release process of here-map-widget-for-jupyter, and 
 
 The following are mandatory pre-release steps to bring the repository into a proper shape:
 
-- Update versions in [here_map_widget/__about__.py](here_map_widget/__about__.py) as desired.
-- Update [js/package.json](js/package.json) with new npm package version.  
+- Update the version in [src/here_map_widget/__about__.py](src/here_map_widget/__about__.py) as desired.
 - Make sure all tests listed in `CONTRIBUTING.md` pass successfully.
 - Make sure badges appear as expected in the [README.md on GitHub](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/README.md).
 
 ## Packaging
-- Make sure [hatch](https://hatch.pypa.io/1.13/) CLI is installed via an installer, pip, or conda.
-- Run `hatch build`
+- Run `pip install build && python -m build`.
 - Make sure sdist and wheel packages are created in [dist](dist/).
 - Make sure the wheel package works by `pip install /path/to/dist/directory/here_map_widget_for_jupyter-version-py2.py3-none-any.whl`.
 - Create a Merge Request in the GitHub.
@@ -23,11 +21,9 @@ The following are mandatory pre-release steps to bring the repository into a pro
 - Click on the `Publish release` button to release the [package on PyPI](https://pypi.org/project/here-map-widget-for-jupyter/).
 - Once released verify that `pip install here-map-widget-for-jupyter` does indeed install the latest release.
 
-## Release on Anaconda's conda-forge channel
+## NPM
 
-- Go to the [here-map-widget-for-jupyter-feedstock](https://github.com/conda-forge/here-map-widget-for-jupyter-feedstock) repository.
-- Create a new release branch and update `version`, `url`, `sha256` hash of the released tar and dependencies in [meta.yml](https://github.com/conda-forge/here-map-widget-for-jupyter-feedstock/blob/master/recipe/meta.yaml)
-- Verify `requirements` in [meta.yml](https://github.com/conda-forge/here-map-widget-for-jupyter-feedstock/blob/master/recipe/meta.yaml)
-- Raise a PR for this release branch and merge the changes in master.
-- It can take hours for a new release to [appear on Anaconda.org](https://anaconda.org/conda-forge/here-map-widget-for-jupyter).
-- Once available verify that `conda install -c conda-forge here-map-widget-for-jupyter` does indeed install the latest release.
+From 3.0 on, the JavaScript of the widget ships inside the Python wheel (anywidget), so there is no NPM package to
+publish. `@here/map-widget-for-jupyter` stays at 1.1.3, for the 1.x JupyterLab extension. The GitHub release
+workflow still has a "Publish to NPM" step, which fails because the `js` folder is gone. It runs after the PyPI
+upload, so that failure does not affect the PyPI release.

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+###############################################################################
+#
+# Copyright (c) 2026 HERE Europe B.V.
+#
+# SPDX-License-Identifier: MIT
+# License-Filename: LICENSE
+#
+###############################################################################
+
+set -euo pipefail
+
+# Reject a commit that puts a real value in a credentials placeholder file.
+# The files and the check live in scripts/check_credentials.py.
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+if git diff --cached --name-only | grep -qE '(^|/)credentials(\.properties)?\.txt$'; then
+  cd "$REPO_ROOT"
+  # The staged versions: a real value staged, then put back to placeholders in the working file, is still committed.
+  python3 scripts/check_credentials.py --placeholder-only --staged
+fi

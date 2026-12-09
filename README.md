@@ -1,120 +1,180 @@
-# HERE Map Widget for Jupyter
+[![Python package][4]][5]
 
-![Tests](https://github.com/heremaps/here-map-widget-for-jupyter/workflows/Tests/badge.svg)
+[![jupyterLite-badge][jupyterLite-badge]][2][![Docs][8]][1]
+
+<!--
+
+[![Tests](https://github.com/heremaps/here-map-widget-for-jupyter/workflows/Tests/badge.svg)](https://github.com/heremaps/here-map-widget-for-jupyter/workflows/Tests/badge.svg)
 [![PyPI - Status](https://img.shields.io/pypi/status/here-map-widget-for-jupyter)](https://pypi.org/project/here-map-widget-for-jupyter/)
 [![PyPI - Python Version](https://img.shields.io/pypi/v/here-map-widget-for-jupyter.svg?logo=pypi)](https://pypi.org/project/here-map-widget-for-jupyter/)
 [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/here-map-widget-for-jupyter)](https://pypi.org/project/here-map-widget-for-jupyter/)
 [![PyPI - License](https://img.shields.io/pypi/l/here-map-widget-for-jupyter)](https://pypi.org/project/here-map-widget-for-jupyter/)
 [![Downloads](https://pepy.tech/badge/here-map-widget-for-jupyter)](https://pepy.tech/project/here-map-widget-for-jupyter)
-[![Conda (channel only)](https://img.shields.io/conda/vn/conda-forge/here-map-widget-for-jupyter?logo=conda-forge)](https://anaconda.org/conda-forge/here-map-widget-for-jupyter)
-[![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/here-map-widget-for-jupyter)](https://anaconda.org/conda-forge/here-map-widget-for-jupyter)
-[![Anaconda-Server Badge](https://anaconda.org/conda-forge/here-map-widget-for-jupyter/badges/latest_release_date.svg)](https://anaconda.org/conda-forge/here-map-widget-for-jupyter)
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/heremaps/here-map-widget-for-jupyter/master?urlpath=lab/tree/examples)
 
-Use [HERE Maps API for JavaScript](https://developer.here.com/develop/javascript-api) in your [Jupyter Notebook](https://jupyter.org/).
+-->
+
+# HERE Map Widget for Jupyter
+
+Python widgets based on [HERE Maps API for JavaScript][hmaj] 3.2 for rendering HERE maps and shapes in notebooks (Jupyter or marimo).
+
+![Six maps made with the widget](docs/images/index.jpg)
+
+Package version: `3.0.0`
 
 ## Usage
 
-### Selecting a basemap:
+`Map` renders an interactive HERE basemap and `Marker` places pins on it. The map reads your HERE API key from a
+`credentials.properties` file, for example in `~/.here/`, or from the `HERE_API_KEY` environment variable; see the
+[Credentials page][credentials]. No key is written in the notebook.
 
-![Select base map](https://github.com/heremaps/here-map-widget-for-jupyter/raw/master/images/basemaps.gif)
+```python
+from here_map_widget import Map, Marker
 
-### Loading a GeoJSON data on a map:
+here_map = Map(
+    center=(52.5200, 13.4050),  # Berlin
+    zoom=12,
+    height="500px",
+)
+here_map  # the last expression of a notebook cell displays the map
+```
 
-![Use GeoJSON on map](https://github.com/heremaps/here-map-widget-for-jupyter/raw/master/images/geojson.gif)
+The map then follows the changes made in the next cells:
 
-### Making use of HERE Maps API for JavaScript primitives such as Marker to draw a SVG icon on the map:
+```python
+gate = Marker(lat=52.5163, lng=13.3777, data="Brandenburg Gate")
+here_map.add_object(gate)
 
-![Add marker to map](https://github.com/heremaps/here-map-widget-for-jupyter/raw/master/images/marker.gif)
+# move it
+gate.lat = 52.5165
+gate.lng = 13.3775
 
-### Using the search control to search GeoJSON layer data:
+# remove it
+here_map.remove_object(gate)
+```
 
-![Add search control to map](https://github.com/heremaps/here-map-widget-for-jupyter/raw/master/images/search-control.gif)
+`center` and `zoom` sync both ways with the frontend, `bounds` reports the area the map shows,
+and `on_interaction` reports clicks, hover, dragged markers, and viewport changes
+back to Python. Skip `center`/`zoom` entirely and `Map()` defaults to a
+populated-world view instead of an arbitrary center/zoom pair.
 
-### Displaying [GeoPandas](https://geopandas.org/) data on map:
+### Features
 
-![Add Geopandas data to map](https://github.com/heremaps/here-map-widget-for-jupyter/raw/master/images/geo-pandas.gif)
+- **Basemaps and camera**: vector, raster, satellite, hybrid, traffic & 3rd party tiles, plus a 3D-tilted, rotated view.
+- **Shapes as live Python objects**: `Marker`, `Polyline`, `Polygon`,
+  `Rectangle`, `Circle`
+- **Richer interaction events**: `"click"`, `"mousedown"`, `"mouseup"`, `"pointermove"`, `"contextmenu"`, `"longpress"`, `"dragend"`, `"viewportchange"`.
+- **Context menus**: right-click/touch `context_menu` and desktop primary-button `long_press_context_menu`
+- **GeoJSON layers**
+- **GeoPandas/Shapely interop**, and **polars** DataFrames and LazyFrames as layer data
+- **Per-feature styling**
+- **Interactive Map Layer (IML)** via `IML.from_hrn(...)`, with cached statistics bounds and `auto_fit`
+- **`MarkerCluster` and `Heatmap`**; clusters split and merge as you zoom (supercluster), or use the SDK clusterer with `clusterer="sdk"`
+- **Fullscreen control** and **`WidgetControl`** for embedding an arbitrary `ipywidgets` inside the map
+- **Standard SDK controls** `zoom_control`, `scale_bar`, `map_settings_control`, `zoom_rectangle`
+- **Automatic credential resolution**
+- **Async HTTP client** that works unmodified in both regular Python and JupyterLite.
+- Runs in JupyterLab, Jupyter Notebook, and JupyterLite (both the pyodide and xeus-python kernels).
 
-### Displaying [XYZ Hub](https://github.com/heremaps/xyz-hub) or [HERE Data Hub](https://developer.here.com/products/data-hub) space data on a map:
+See [examples/](examples/) for a complete walkthrough of each:
 
-![Add XYZ data to map](https://github.com/heremaps/here-map-widget-for-jupyter/raw/master/images/xyz.gif)
+| Notebook | Covers |
+| --- | --- |
+| [`demo.ipynb`](examples/demo.ipynb) | The basics: a HERE basemap driven from Python, plus `Marker` dragging/info bubbles and `on_interaction`'s click/hover/viewport events |
+| [`basemaps.ipynb`](examples/basemaps.ipynb) | Switching `basemap_style` dynamically, plus external (non-HERE) tile sources via `basemap` |
+| [`tile_layer.ipynb`](examples/tile_layer.ipynb) | `TileLayer`: raster tiles from an XYZ or WMTS server over the HERE base layer |
+| [`image_overlay.ipynb`](examples/image_overlay.ipynb) | `Overlay`: an image laid over a rectangle of the map |
+| [`camera_controls.ipynb`](examples/camera_controls.ipynb) | `tilt`/`heading` via `ipywidgets` sliders, HERE's own 3D buildings at street level, and animated jumps via `fly_to` |
+| [`ipywidgets.ipynb`](examples/ipywidgets.ipynb) | Combining `ipywidgets` with a `Map`: a linked slider in its own cell, both grouped in a `VBox`, and one embedded inside the map via `WidgetControl` |
+| [`custom_icon.ipynb`](examples/custom_icon.ipynb) | `Marker.icon` (image URL or inline SVG) |
+| [`shapes.ipynb`](examples/shapes.ipynb) | `Polyline`/`Polygon`/`Rectangle`/`Circle`, bulk-adding, and `auto_fit` |
+| [`drawing.ipynb`](examples/drawing.ipynb) | `DrawControl`: drawing markers, lines, polygons, rectangles and circles with the mouse, and editing shapes |
+| [`group_objects.ipynb`](examples/group_objects.ipynb) | `Group`: adding, removing and nesting several map objects together |
+| [`wkt.ipynb`](examples/wkt.ipynb) | `WKT` geometries drawn with `add_object`, polygon holes included |
+| [`infobubble.ipynb`](examples/infobubble.ipynb) | Bubbles on markers, and standalone ones with `add_bubble` |
+| [`geojson_layer.ipynb`](examples/geojson_layer.ipynb) | `add_geojson`, the explicit `GeoJSONSource`/`Layer` API, and fetching live data with `HTTPSession` |
+| [`data_driven_styling.ipynb`](examples/data_driven_styling.ipynb) | Styling each feature of a layer from its own properties: color, size, extrusion |
+| [`choropleth.ipynb`](examples/choropleth.ipynb) | A choropleth of the US states with `style_by` and `build_color_stops`, and the `Choropleth` class |
+| [`http_session.ipynb`](examples/http_session.ipynb) | HTTP GET and POST requests using `HTTPSession` and the `fetch()` helper; demonstrates query parameters, JSON data, and form data |
+| [`geopandas_layer.ipynb`](examples/geopandas_layer.ipynb) | `Map.add_layer(gdf)` — GeoPandas/Shapely interop via the `contrib` extra, including a `LineString` (rivers) dataset |
+| [`overture_maps.ipynb`](examples/overture_maps.ipynb) | Fetching an [Overture Maps](https://overturemaps.org/) GeoParquet extract (via `overturemaps`), with property-driven color and 3D building extrusion |
+| [`here_map_content/buildings.ipynb`](examples/here_map_content/buildings.ipynb) | 3D buildings from HERE Map Content (catalog `rib-2`): stacked cross sections drawn with `extrusion` and `elevation`, read with the `hmc` extra and platform OAuth credentials |
+| [`here_map_content/roads.ipynb`](examples/here_map_content/roads.ipynb) | HERE Map Content roads drawn as ribbons that follow their elevation, next to the 3D buildings; same `hmc` extra and OAuth credentials |
+| [`here_map_content/buildings_lifted.ipynb`](examples/here_map_content/buildings_lifted.ipynb) | The HERE Map Content buildings of four cities (Izmir, Porto, San Francisco, Strasbourg), lifted onto the ground of the HERE `dem` tiles with `extrusion` and `elevation` and colored by it; same `hmc` extra and OAuth credentials, and an API key |
+| [`context_menu.ipynb`](examples/context_menu.ipynb) | Context menus on right-click/touch long-press and desktop primary-button hold, with target-aware actions reported back to Python |
+| [`marker_cluster.ipynb`](examples/marker_cluster.ipynb) | `MarkerCluster` for aggregating many points into clustered circles as you zoom |
+| [`heatmap.ipynb`](examples/heatmap.ipynb) | `Heatmap` for visualizing point density/magnitude as a continuous color gradient |
+| [`interactive_map_layer.ipynb`](examples/interactive_map_layer.ipynb) | `IML.from_hrn(...)` and `Map(auto_fit=True)` over a HERE interactive map layer |
+| [`map_controls.ipynb`](examples/map_controls.ipynb) | Toggling the SDK's standard zoom/scale-bar/basemap-switcher/zoom-rectangle controls, and positioning the fullscreen button |
+| [`widget_control.ipynb`](examples/widget_control.ipynb) | Embedding an arbitrary ipywidget inside the map's own UI chrome via `WidgetControl` |
+| [`to_html_export.ipynb`](examples/to_html_export.ipynb) | `Map.to_html()` — exporting a standalone, credential-free map; the API key is supplied via `?apiKey=...` on the exported page's URL, or by dropping/clicking a `credentials.properties` file on the page itself |
 
-### Use [ipywidgets](https://ipywidgets.readthedocs.io/) controls to build an interactive GUI:
-
-![Add ipywidgets controls](https://github.com/heremaps/here-map-widget-for-jupyter/raw/master/images/widget-control.gif)
-
-### Selecting external basemaps:
-![Select external basemap](https://github.com/heremaps/here-map-widget-for-jupyter/raw/master/images/external_basemaps.gif)
 
 ## Prerequisites
 
-Before you can install this package, or use the example notebooks to make sure your system meets the following prerequisities:
+To install this package and run the example notebooks, you need:
 
-- A Python installation, 3.9+ recommended, with the `pip` command available to install dependencies
-- A HERE developer account, free and available under [HERE Developer Portal](https://developer.here.com)
-- An [API key](https://developer.here.com/documentation/identity-access-management/dev_guide/topics/dev-apikey.html) from the [HERE Developer Portal](https://developer.here.com)
+- A Python 3.11+ setup with `pip` or `uv` tools
+- A HERE [API key](https://docs.here.com/maps-api-for-js/docs/quick-start#get-an-api-key)
 
 ## Installation
 
-Install HERE Map Widget for Jupyter with conda from the Anaconda [conda-forge channel](https://anaconda.org/conda-forge/here-map-widget-for-jupyter) using the below command:
-
-    $ conda install -c conda-forge here-map-widget-for-jupyter
-
 Install HERE Map Widget for Jupyter from [PyPI](https://pypi.org/project/here-map-widget-for-jupyter/) using the below command:
 
-    $ pip install here-map-widget-for-jupyter
+```shell
+uv pip install --prerelease=allow \
+  'here-map-widget-for-jupyter[contrib,lab]>1'
+```
 
-Below extra commands are required only if you are using classic Jupyter Notebook (version 5.3 or older):
+Create a ipykernel for the package:
+```shell
+prefix=$(python -c "import sys; print(sys.prefix)")
+python -m ipykernel install --prefix $prefix --name here_map_widget --display-name "here-map-widget"
+```
 
-    $ jupyter nbextension install --py --sys-prefix here_map_widget
+### Installation from source
 
-    $ jupyter nbextension enable here_map_widget --py --sys-prefix
+For a development installation, git clone from the repository and do:
 
-Below extra commands are required only if you are using JupyterLab (version 2 or older):
+```shell
+uv pip install -e '.[dev,docs,lab,contrib]'
+```
 
-    $ npm config set @here:registry https://repo.platform.here.com/artifactory/api/npm/maps-api-for-javascript
+`dev` brings the test and build tools, `docs` what builds the documentation, `lab` JupyterLab, and `contrib`
+GeoPandas, Shapely and the other packages of the example notebooks. Add `hmc` for `protobuf`, which the
+`examples/here_map_content/` notebooks need to decode HERE Map Content. The same command is in the
+[getting started][getting-started] page of the documentation.
 
-    $ jupyter labextension install @jupyter-widgets/jupyterlab-manager @here/map-widget-for-jupyter
-
-
-### Installation from source repository on GitHub
-
-For a development installation (requires yarn v1, you can install it with `conda install -c conda-forge yarn@1.22.22`):
-
-    $ npm config set @here:registry https://repo.platform.here.com/artifactory/api/npm/maps-api-for-javascript
-    $ git clone https://github.com/heremaps/here-map-widget-for-jupyter.git
-    $ cd here-map-widget-for-jupyter
-    $ pip install -e . # Or .[docs]
-
-If you are using the classic Jupyter Notebook you need to install the nbextension:
-
-    $ jupyter nbextension install --py --sys-prefix here_map_widget
-
-    $ jupyter nbextension enable here_map_widget --py --sys-prefix
-
-
-Note for developers:
-
-- the ``-e`` pip option allows one to modify the Python code in-place. Restart the kernel in order to see the changes.
-- the ``[docs]`` key allows one to install optional-dependencies to build docs.
-- the ``--symlink`` argument on Linux or OS X allows one to modify the JavaScript code in-place. This feature is not available with Windows.
-
-For developing with JupyterLab:
-
-    $ jupyter labextension develop --overwrite here_map_widget
-
+Create a ipykernel for the package:
+```shell
+prefix=$(python -c "import sys; print(sys.prefix)")
+python -m ipykernel install --prefix $prefix --name here_map_widget --display-name "here-map-widget"
+```
 
 ## Documentation
 
-Documentation is available [here](https://here-map-widget-for-jupyter.readthedocs.io/en/latest/)
-
-## Related projects
-Below projects use `here-map-widget-for-jupyter` as plotting backend
-- [leafmap](https://github.com/giswqs/leafmap)
-- [HERE Inspector](https://developer.here.com/documentation/sdk-python-v2/dev_guide/topics/usage/here-inspector.html) package of [HERE Data SDK for Python v2](https://developer.here.com/documentation/sdk-python-v2/dev_guide/index.html)
+Documentation is available [here][1]. See the ["Ecosystem" page][3] for how this package relates to the surrounding mapping/Jupyter ecosystem.
 
 ## License
 
-Copyright (C) 2019-2024 HERE Europe B.V.
+Copyright (C) 2019-2026 HERE Europe B.V.
 
 Unless otherwise noted in `LICENSE` files for specific directories, the [LICENSE](https://github.com/heremaps/here-map-widget-for-jupyter/raw/master/LICENSE) in the root applies to all content in this repository.
+
+`src/here_map_widget/js/vendor_supercluster.js` is [supercluster](https://github.com/mapbox/supercluster) with
+[kdbush](https://github.com/mourner/kdbush), unchanged, under the ISC license written in its header.
+
+[1]: https://heremaps.github.io/here-map-widget-for-jupyter/docs/index.html
+[credentials]: https://heremaps.github.io/here-map-widget-for-jupyter/docs/api_reference/credentials.html
+[getting-started]: https://heremaps.github.io/here-map-widget-for-jupyter/docs/getting_started.html#installation-from-source
+<!-- readthedocs (pre-3.0 docs, kept for the later rebuild): [1]: https://here-map-widget-for-jupyter.readthedocs.io/en/latest/ -->
+[2]: https://heremaps.github.io/here-map-widget-for-jupyter/xeus/lab/index.html
+[3]: https://heremaps.github.io/here-map-widget-for-jupyter/docs/ecosystems.html
+<!-- readthedocs (pre-3.0 docs, kept for the later rebuild): [3]: https://here-map-widget-for-jupyter.readthedocs.io/en/latest/ecosystems.html -->
+[4]: https://github.com/heremaps/here-map-widget-for-jupyter/actions/workflows/main.yml/badge.svg
+[5]: https://github.com/heremaps/here-map-widget-for-jupyter/actions
+[8]: https://img.shields.io/badge/docs-github%20pages-blue
+<!-- readthedocs (pre-3.0 docs, kept for the later rebuild): [8]: https://readthedocs.org/projects/here-map-widget-for-jupyter/badge/?version=latest -->
+[hmaj]: https://docs.here.com/maps-api-for-js/docs/introduction-maps-api-for-javascript
+[jupyter]: https://jupyter.org/
+[micromamba]: https://mamba.readthedocs.io/en/latest/index.html
+[jupyterLite-badge]: https://jupyterlite.rtfd.io/en/latest/_static/badge.svg
