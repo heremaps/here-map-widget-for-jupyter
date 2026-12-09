@@ -17,6 +17,8 @@
 
 Python widgets based on [HERE Maps API for JavaScript][hmaj] 3.2 for rendering HERE maps and shapes in notebooks (Jupyter or marimo).
 
+![Six maps made with the widget: a tilted and rotated vector tile map with 3D buildings, marker clusters, a heatmap, a choropleth of the US states, a polygon being edited with the drawing toolbar and the Japan map style in Tokyo](https://raw.githubusercontent.com/heremaps/here-map-widget-for-jupyter/master/docs/images/index.jpg)
+
 Package version: `3.0.0`
 
 ## Usage

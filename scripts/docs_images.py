@@ -459,6 +459,9 @@ PANELS = {
         f"tilt_{t}": Panel(f"tilt {t}" + (" (straight down)" if t == 0 else ""), camera_map(0, t))
         for t in (0, 20, 40, 60)
     },
+    "camera_index": Panel(
+        "Vector tiles, tilt 45, heading 90 (east up); the blue buildings are HERE Map Content", camera_map(90, 45)
+    ),
     "cluster_32": Panel("MarkerCluster, eps=32", cluster_map(32)),
     "cluster_16": Panel("MarkerCluster, eps=16", cluster_map(16)),
     "heatmap": Panel(
@@ -580,7 +583,7 @@ PICTURES = {
     "migration_plotly": Picture([(None, ["plotly_choropleth", "here_choropleth"])], columns=2),
     "migration_ipyleaflet": Picture([(None, ["ipyleaflet_route", "here_route"])], columns=2),
     "migration_3_0_0": Picture([(None, ["old_line", "here_line"])], columns=2),
-    "index": Picture([(None, ["lifted_sf", "heatmap"]), (None, ["choropleth", "editing"])], columns=2),
+    "index": Picture([(None, ["camera_index", "cluster_32", "heatmap"]), (None, ["choropleth", "editing", "docs_map_tokyo"])], columns=3),
     **{
         f"docs_{name}": Picture([(None, [f"docs_{name}"])], columns=1)
         for name in ("marker", "icon_svg", "objects", "wkt", "tile_seamap", "tile_parcels", "layer_first", "plotly_scatter", "geopandas_rivers", "overlay", "map_tokyo")

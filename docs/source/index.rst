@@ -5,8 +5,9 @@ Interactive HERE maps in a Jupyter notebook, driven from Python: markers, shapes
 3D buildings on the HERE basemaps, with the map staying in sync with the notebook.
 
 .. image:: ../../docs/images/index.jpg
-   :alt: Four maps made with the widget: 3D buildings of San Francisco, a heatmap, a choropleth of the US states and a
-         polygon being edited with the drawing toolbar
+   :alt: Six maps made with the widget: a tilted and rotated vector tile map with 3D buildings, marker clusters, a
+         heatmap, a choropleth of the US states, a polygon being edited with the drawing toolbar and the Japan map
+         style in Tokyo
    :width: 100%
 
 Quick start
