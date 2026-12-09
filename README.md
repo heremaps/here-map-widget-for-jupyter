@@ -17,7 +17,7 @@
 
 Python widgets based on [HERE Maps API for JavaScript][hmaj] 3.2 for rendering HERE maps and shapes in notebooks (Jupyter or marimo).
 
-Package version: `3.0.0a14`
+Package version: `3.0.0`
 
 ## Usage
 

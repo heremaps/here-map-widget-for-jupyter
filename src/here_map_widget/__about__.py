@@ -3,4 +3,4 @@
 
 """Project version information."""
 
-__version__ = "3.0.0a14"
+__version__ = "3.0.0"
