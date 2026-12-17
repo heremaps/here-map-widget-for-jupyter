@@ -1,8 +1,6 @@
-[![Python package][4]][5][![PY cov][codecov-py]][codecov-url][![JS cov][codecov-js]][codecov-url]
+[![Python package][4]][5][![PY cov][codecov-py]][codecov-url][![JS cov][codecov-js]][codecov-url][![PyPI][pypi-badge]][pypi-url][![Python versions][pyversions-badge]][pypi-url][![License][license-badge]][pypi-url]
 
 [![jupyterLite-badge][jupyterLite-badge]][2][![Docs][8]][1]
-
-[![PyPI][pypi-badge]][pypi-url][![Python versions][pyversions-badge]][pypi-url][![License][license-badge]][pypi-url]
 
 # HERE Map Widget for Jupyter
 
