@@ -2,7 +2,12 @@ CHANGELOG
 =========
 
 
-here-map-widget-for-jupyter 3.0.1 (unreleased)
+here-map-widget-for-jupyter 3.0.2 (unreleased)
+----------------------------------------------
+
+- The links of the README to the example notebooks work on the PyPI page.
+
+here-map-widget-for-jupyter 3.0.1 (2026-12-17)
 ----------------------------------------------
 
 - The package metadata declares the MIT license, and its description names marimo.

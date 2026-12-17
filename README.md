@@ -10,7 +10,7 @@ Python widgets based on [HERE Maps API for JavaScript][hmaj] 3.2 for rendering H
 
 ![Six maps made with the widget](https://raw.githubusercontent.com/heremaps/here-map-widget-for-jupyter/v3.0.0/docs/images/index.jpg)
 
-Package version: `3.0.1`
+Package version: `3.0.2`
 
 ## Usage
 
@@ -66,7 +66,7 @@ populated-world view instead of an arbitrary center/zoom pair.
 - **Async HTTP client** that works unmodified in both regular Python and JupyterLite.
 - Runs in JupyterLab, Jupyter Notebook, and JupyterLite (both the pyodide and xeus-python kernels).
 
-See [examples/](https://github.com/heremaps/here-map-widget-for-jupyter/tree/master/examples) for a complete walkthrough of each:
+See [examples/](https://github.com/heremaps/here-map-widget-for-jupyter/tree/master/examples/) for a complete walkthrough of each:
 
 | Notebook | Covers |
 | --- | --- |
