@@ -55,7 +55,7 @@ jobs:
       uses: codecov/codecov-action@v6
       with:
         files: ./coverage.xml
-        flags: unittests
+        flags: python
         token: ${{ secrets.CODECOV_TOKEN }}
 
     - name: Build the package (Only on Linux for saving time)
@@ -70,6 +70,31 @@ jobs:
 
   # The JupyterLite sites (xeus-python and Pyodide) and the docs. Heavy (it solves an
   # emscripten environment), so it runs on pushes and manual dispatches, not on pull requests.
+  # The JavaScript tests of the widget, with their coverage. https://github.com/actions/setup-node
+  js:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: 22
+
+    - name: Install the JavaScript test tools
+      run: npm install
+
+    - name: Run the JavaScript tests with coverage
+      run: npm run coverage:js
+
+    - name: Upload coverage to Codecov
+      if: github.ref == 'refs/heads/master'
+      uses: codecov/codecov-action@v6
+      with:
+        files: ./coverage/lcov.info
+        flags: js
+        token: ${{ secrets.CODECOV_TOKEN }}
+
   pages-build:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
