@@ -156,7 +156,7 @@ combine-as-imports = true
 "tests/browser/marimo/*.py" = ["B018", "PLR1711"]
 
 [bumpver]
-current_version = "3.0.2"
+current_version = "3.0.3"
 version_pattern = "MAJOR.MINOR.PATCH[PYTAGNUM]"
 commit_message = "bump version {old_version} -> {new_version}"
 commit = true

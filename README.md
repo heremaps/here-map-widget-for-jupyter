@@ -8,7 +8,7 @@ Python widgets based on [HERE Maps API for JavaScript][hmaj] 3.2 for rendering H
 
 ![Six maps made with the widget](https://raw.githubusercontent.com/heremaps/here-map-widget-for-jupyter/v3.0.0/docs/images/index.jpg)
 
-Package version: `3.0.2`
+Package version: `3.0.3`
 
 ## Usage
 
