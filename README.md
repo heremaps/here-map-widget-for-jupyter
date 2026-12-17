@@ -10,7 +10,7 @@ Python widgets based on [HERE Maps API for JavaScript][hmaj] 3.2 for rendering H
 
 ![Six maps made with the widget](https://raw.githubusercontent.com/heremaps/here-map-widget-for-jupyter/v3.0.0/docs/images/index.jpg)
 
-Package version: `3.0.1`
+Package version: `3.0.2`
 
 ## Usage
 
@@ -66,38 +66,38 @@ populated-world view instead of an arbitrary center/zoom pair.
 - **Async HTTP client** that works unmodified in both regular Python and JupyterLite.
 - Runs in JupyterLab, Jupyter Notebook, and JupyterLite (both the pyodide and xeus-python kernels).
 
-See [examples/](examples/) for a complete walkthrough of each:
+See [examples/](https://github.com/heremaps/here-map-widget-for-jupyter/tree/master/examples/) for a complete walkthrough of each:
 
 | Notebook | Covers |
 | --- | --- |
-| [`demo.ipynb`](examples/demo.ipynb) | The basics: a HERE basemap driven from Python, plus `Marker` dragging/info bubbles and `on_interaction`'s click/hover/viewport events |
-| [`basemaps.ipynb`](examples/basemaps.ipynb) | Switching `basemap_style` dynamically, plus external (non-HERE) tile sources via `basemap` |
-| [`tile_layer.ipynb`](examples/tile_layer.ipynb) | `TileLayer`: raster tiles from an XYZ or WMTS server over the HERE base layer |
-| [`image_overlay.ipynb`](examples/image_overlay.ipynb) | `Overlay`: an image laid over a rectangle of the map |
-| [`camera_controls.ipynb`](examples/camera_controls.ipynb) | `tilt`/`heading` via `ipywidgets` sliders, HERE's own 3D buildings at street level, and animated jumps via `fly_to` |
-| [`ipywidgets.ipynb`](examples/ipywidgets.ipynb) | Combining `ipywidgets` with a `Map`: a linked slider in its own cell, both grouped in a `VBox`, and one embedded inside the map via `WidgetControl` |
-| [`custom_icon.ipynb`](examples/custom_icon.ipynb) | `Marker.icon` (image URL or inline SVG) |
-| [`shapes.ipynb`](examples/shapes.ipynb) | `Polyline`/`Polygon`/`Rectangle`/`Circle`, bulk-adding, and `auto_fit` |
-| [`drawing.ipynb`](examples/drawing.ipynb) | `DrawControl`: drawing markers, lines, polygons, rectangles and circles with the mouse, and editing shapes |
-| [`group_objects.ipynb`](examples/group_objects.ipynb) | `Group`: adding, removing and nesting several map objects together |
-| [`wkt.ipynb`](examples/wkt.ipynb) | `WKT` geometries drawn with `add_object`, polygon holes included |
-| [`infobubble.ipynb`](examples/infobubble.ipynb) | Bubbles on markers, and standalone ones with `add_bubble` |
-| [`geojson_layer.ipynb`](examples/geojson_layer.ipynb) | `add_geojson`, the explicit `GeoJSONSource`/`Layer` API, and fetching live data with `HTTPSession` |
-| [`data_driven_styling.ipynb`](examples/data_driven_styling.ipynb) | Styling each feature of a layer from its own properties: color, size, extrusion |
-| [`choropleth.ipynb`](examples/choropleth.ipynb) | A choropleth of the US states with `style_by` and `build_color_stops`, and the `Choropleth` class |
-| [`http_session.ipynb`](examples/http_session.ipynb) | HTTP GET and POST requests using `HTTPSession` and the `fetch()` helper; demonstrates query parameters, JSON data, and form data |
-| [`geopandas_layer.ipynb`](examples/geopandas_layer.ipynb) | `Map.add_layer(gdf)` — GeoPandas/Shapely interop via the `contrib` extra, including a `LineString` (rivers) dataset |
-| [`overture_maps.ipynb`](examples/overture_maps.ipynb) | Fetching an [Overture Maps](https://overturemaps.org/) GeoParquet extract (via `overturemaps`), with property-driven color and 3D building extrusion |
-| [`here_map_content/buildings.ipynb`](examples/here_map_content/buildings.ipynb) | 3D buildings from HERE Map Content (catalog `rib-2`): stacked cross sections drawn with `extrusion` and `elevation`, read with the `hmc` extra and platform OAuth credentials |
-| [`here_map_content/roads.ipynb`](examples/here_map_content/roads.ipynb) | HERE Map Content roads drawn as ribbons that follow their elevation, next to the 3D buildings; same `hmc` extra and OAuth credentials |
-| [`here_map_content/buildings_lifted.ipynb`](examples/here_map_content/buildings_lifted.ipynb) | The HERE Map Content buildings of four cities (Izmir, Porto, San Francisco, Strasbourg), lifted onto the ground of the HERE `dem` tiles with `extrusion` and `elevation` and colored by it; same `hmc` extra and OAuth credentials, and an API key |
-| [`context_menu.ipynb`](examples/context_menu.ipynb) | Context menus on right-click/touch long-press and desktop primary-button hold, with target-aware actions reported back to Python |
-| [`marker_cluster.ipynb`](examples/marker_cluster.ipynb) | `MarkerCluster` for aggregating many points into clustered circles as you zoom |
-| [`heatmap.ipynb`](examples/heatmap.ipynb) | `Heatmap` for visualizing point density/magnitude as a continuous color gradient |
-| [`interactive_map_layer.ipynb`](examples/interactive_map_layer.ipynb) | `IML.from_hrn(...)` and `Map(auto_fit=True)` over a HERE interactive map layer |
-| [`map_controls.ipynb`](examples/map_controls.ipynb) | Toggling the SDK's standard zoom/scale-bar/basemap-switcher/zoom-rectangle controls, and positioning the fullscreen button |
-| [`widget_control.ipynb`](examples/widget_control.ipynb) | Embedding an arbitrary ipywidget inside the map's own UI chrome via `WidgetControl` |
-| [`to_html_export.ipynb`](examples/to_html_export.ipynb) | `Map.to_html()` — exporting a standalone, credential-free map; the API key is supplied via `?apiKey=...` on the exported page's URL, or by dropping/clicking a `credentials.properties` file on the page itself |
+| [`demo.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/demo.ipynb) | The basics: a HERE basemap driven from Python, plus `Marker` dragging/info bubbles and `on_interaction`'s click/hover/viewport events |
+| [`basemaps.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/basemaps.ipynb) | Switching `basemap_style` dynamically, plus external (non-HERE) tile sources via `basemap` |
+| [`tile_layer.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/tile_layer.ipynb) | `TileLayer`: raster tiles from an XYZ or WMTS server over the HERE base layer |
+| [`image_overlay.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/image_overlay.ipynb) | `Overlay`: an image laid over a rectangle of the map |
+| [`camera_controls.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/camera_controls.ipynb) | `tilt`/`heading` via `ipywidgets` sliders, HERE's own 3D buildings at street level, and animated jumps via `fly_to` |
+| [`ipywidgets.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/ipywidgets.ipynb) | Combining `ipywidgets` with a `Map`: a linked slider in its own cell, both grouped in a `VBox`, and one embedded inside the map via `WidgetControl` |
+| [`custom_icon.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/custom_icon.ipynb) | `Marker.icon` (image URL or inline SVG) |
+| [`shapes.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/shapes.ipynb) | `Polyline`/`Polygon`/`Rectangle`/`Circle`, bulk-adding, and `auto_fit` |
+| [`drawing.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/drawing.ipynb) | `DrawControl`: drawing markers, lines, polygons, rectangles and circles with the mouse, and editing shapes |
+| [`group_objects.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/group_objects.ipynb) | `Group`: adding, removing and nesting several map objects together |
+| [`wkt.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/wkt.ipynb) | `WKT` geometries drawn with `add_object`, polygon holes included |
+| [`infobubble.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/infobubble.ipynb) | Bubbles on markers, and standalone ones with `add_bubble` |
+| [`geojson_layer.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/geojson_layer.ipynb) | `add_geojson`, the explicit `GeoJSONSource`/`Layer` API, and fetching live data with `HTTPSession` |
+| [`data_driven_styling.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/data_driven_styling.ipynb) | Styling each feature of a layer from its own properties: color, size, extrusion |
+| [`choropleth.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/choropleth.ipynb) | A choropleth of the US states with `style_by` and `build_color_stops`, and the `Choropleth` class |
+| [`http_session.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/http_session.ipynb) | HTTP GET and POST requests using `HTTPSession` and the `fetch()` helper; demonstrates query parameters, JSON data, and form data |
+| [`geopandas_layer.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/geopandas_layer.ipynb) | `Map.add_layer(gdf)` — GeoPandas/Shapely interop via the `contrib` extra, including a `LineString` (rivers) dataset |
+| [`overture_maps.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/overture_maps.ipynb) | Fetching an [Overture Maps](https://overturemaps.org/) GeoParquet extract (via `overturemaps`), with property-driven color and 3D building extrusion |
+| [`here_map_content/buildings.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/here_map_content/buildings.ipynb) | 3D buildings from HERE Map Content (catalog `rib-2`): stacked cross sections drawn with `extrusion` and `elevation`, read with the `hmc` extra and platform OAuth credentials |
+| [`here_map_content/roads.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/here_map_content/roads.ipynb) | HERE Map Content roads drawn as ribbons that follow their elevation, next to the 3D buildings; same `hmc` extra and OAuth credentials |
+| [`here_map_content/buildings_lifted.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/here_map_content/buildings_lifted.ipynb) | The HERE Map Content buildings of four cities (Izmir, Porto, San Francisco, Strasbourg), lifted onto the ground of the HERE `dem` tiles with `extrusion` and `elevation` and colored by it; same `hmc` extra and OAuth credentials, and an API key |
+| [`context_menu.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/context_menu.ipynb) | Context menus on right-click/touch long-press and desktop primary-button hold, with target-aware actions reported back to Python |
+| [`marker_cluster.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/marker_cluster.ipynb) | `MarkerCluster` for aggregating many points into clustered circles as you zoom |
+| [`heatmap.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/heatmap.ipynb) | `Heatmap` for visualizing point density/magnitude as a continuous color gradient |
+| [`interactive_map_layer.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/interactive_map_layer.ipynb) | `IML.from_hrn(...)` and `Map(auto_fit=True)` over a HERE interactive map layer |
+| [`map_controls.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/map_controls.ipynb) | Toggling the SDK's standard zoom/scale-bar/basemap-switcher/zoom-rectangle controls, and positioning the fullscreen button |
+| [`widget_control.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/widget_control.ipynb) | Embedding an arbitrary ipywidget inside the map's own UI chrome via `WidgetControl` |
+| [`to_html_export.ipynb`](https://github.com/heremaps/here-map-widget-for-jupyter/blob/master/examples/to_html_export.ipynb) | `Map.to_html()` — exporting a standalone, credential-free map; the API key is supplied via `?apiKey=...` on the exported page's URL, or by dropping/clicking a `credentials.properties` file on the page itself |
 
 
 ## Prerequisites
