@@ -7,6 +7,8 @@ here-map-widget-for-jupyter 3.0.3 (unreleased)
 
 - The README on the PyPI page shows the coverage badges of the Python and the JavaScript code, and the PyPI badges
   on the first line.
+- The migration notebooks whose 1.x code works in 3.0.0 are in ``examples/migration/``; the ``missing_features``
+  folder is gone, and the migration guide lists what 1.x had and 3.0.0 does not.
 
 here-map-widget-for-jupyter 3.0.2 (2026-12-17)
 ----------------------------------------------
