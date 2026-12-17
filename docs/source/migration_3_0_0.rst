@@ -113,6 +113,8 @@ rename:
 - ``DomMarker`` / ``DomIcon`` — no HTML marker, and none is planned. A ``Marker``
   takes an SVG icon, and its clicks and drags reach ``Map.on_interaction``.
 - ``SearchControl`` — no built-in address search UI.
+- Bubbles opened by a click on a GeoJSON feature (``GeoJSON.on_click``) — a layer has no click handler.
+  ``Map.on_interaction`` reports a click with its coordinates, and ``Map.add_bubble`` opens a bubble there.
 
 Rewriting object-by-object code
 --------------------------------

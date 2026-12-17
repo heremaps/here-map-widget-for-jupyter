@@ -13,8 +13,6 @@ They catch what keeps a notebook from running before any cell does: a cell that 
 not valid Python (for example two statements fused by a lost newline) and an import
 of a name that ``here_map_widget`` does not provide.
 
-``examples/migration/missing_features`` is skipped for the import check: those
-notebooks show 1.x code for features 3.0 dropped, on purpose.
 """
 
 import ast
@@ -27,7 +25,6 @@ import here_map_widget
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 NOTEBOOKS = sorted(path for path in EXAMPLES.rglob("*.ipynb") if ".ipynb_checkpoints" not in path.parts)
-LEGACY_DEMOS = EXAMPLES / "migration" / "missing_features"
 
 
 def _code_cells(path: Path):
@@ -52,7 +49,7 @@ def test_every_code_cell_is_valid_python(path):
             pytest.fail(f"{path.name} cell {index}: {error.msg}: {source[:100]!r}")
 
 
-@pytest.mark.parametrize("path", [p for p in NOTEBOOKS if LEGACY_DEMOS not in p.parents], ids=_id)
+@pytest.mark.parametrize("path", NOTEBOOKS, ids=_id)
 def test_notebooks_only_import_names_the_package_provides(path):
     for index, source in _code_cells(path):
         tree = compile(source, path.name, "exec", flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT | ast.PyCF_ONLY_AST)

@@ -2,7 +2,13 @@ CHANGELOG
 =========
 
 
-here-map-widget-for-jupyter 3.0.2 (unreleased)
+here-map-widget-for-jupyter 3.0.3 (unreleased)
+----------------------------------------------
+
+- The README on the PyPI page shows the coverage badges of the Python and the JavaScript code, and the PyPI badges
+  on the first line.
+
+here-map-widget-for-jupyter 3.0.2 (2026-12-17)
 ----------------------------------------------
 
 - The links of the README to the example notebooks work on the PyPI page.
