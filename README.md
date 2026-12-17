@@ -2,22 +2,13 @@
 
 [![jupyterLite-badge][jupyterLite-badge]][2][![Docs][8]][1]
 
-<!--
-
-[![Tests](https://github.com/heremaps/here-map-widget-for-jupyter/workflows/Tests/badge.svg)](https://github.com/heremaps/here-map-widget-for-jupyter/workflows/Tests/badge.svg)
-[![PyPI - Status](https://img.shields.io/pypi/status/here-map-widget-for-jupyter)](https://pypi.org/project/here-map-widget-for-jupyter/)
-[![PyPI - Python Version](https://img.shields.io/pypi/v/here-map-widget-for-jupyter.svg?logo=pypi)](https://pypi.org/project/here-map-widget-for-jupyter/)
-[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/here-map-widget-for-jupyter)](https://pypi.org/project/here-map-widget-for-jupyter/)
-[![PyPI - License](https://img.shields.io/pypi/l/here-map-widget-for-jupyter)](https://pypi.org/project/here-map-widget-for-jupyter/)
-[![Downloads](https://pepy.tech/badge/here-map-widget-for-jupyter)](https://pepy.tech/project/here-map-widget-for-jupyter)
-
--->
+[![PyPI][pypi-badge]][pypi-url][![Python versions][pyversions-badge]][pypi-url][![License][license-badge]][pypi-url]
 
 # HERE Map Widget for Jupyter
 
 Python widgets based on [HERE Maps API for JavaScript][hmaj] 3.2 for rendering HERE maps and shapes in notebooks (Jupyter or marimo).
 
-![Six maps made with the widget](docs/images/index.jpg)
+![Six maps made with the widget](https://raw.githubusercontent.com/heremaps/here-map-widget-for-jupyter/3.0.0/docs/images/index.jpg)
 
 Package version: `3.0.0`
 
@@ -121,8 +112,7 @@ To install this package and run the example notebooks, you need:
 Install HERE Map Widget for Jupyter from [PyPI](https://pypi.org/project/here-map-widget-for-jupyter/) using the below command:
 
 ```shell
-uv pip install --prerelease=allow \
-  'here-map-widget-for-jupyter[contrib,lab]>1'
+uv pip install 'here-map-widget-for-jupyter[contrib,lab]'
 ```
 
 Create a ipykernel for the package:
@@ -173,6 +163,10 @@ Unless otherwise noted in `LICENSE` files for specific directories, the [LICENSE
 [4]: https://github.com/heremaps/here-map-widget-for-jupyter/actions/workflows/main.yml/badge.svg
 [5]: https://github.com/heremaps/here-map-widget-for-jupyter/actions
 [8]: https://img.shields.io/badge/docs-github%20pages-blue
+[pypi-badge]: https://img.shields.io/pypi/v/here-map-widget-for-jupyter.svg?logo=pypi
+[pyversions-badge]: https://img.shields.io/pypi/pyversions/here-map-widget-for-jupyter
+[license-badge]: https://img.shields.io/pypi/l/here-map-widget-for-jupyter
+[pypi-url]: https://pypi.org/project/here-map-widget-for-jupyter/
 <!-- readthedocs (pre-3.0 docs, kept for the later rebuild): [8]: https://readthedocs.org/projects/here-map-widget-for-jupyter/badge/?version=latest -->
 [hmaj]: https://docs.here.com/maps-api-for-js/docs/introduction-maps-api-for-javascript
 [jupyter]: https://jupyter.org/
