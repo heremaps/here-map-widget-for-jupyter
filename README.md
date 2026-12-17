@@ -1,8 +1,6 @@
-[![Python package][4]][5]
+[![Python package][4]][5][![PY cov][codecov-py]][codecov-url][![JS cov][codecov-js]][codecov-url][![PyPI][pypi-badge]][pypi-url][![Python versions][pyversions-badge]][pypi-url][![License][license-badge]][pypi-url]
 
 [![jupyterLite-badge][jupyterLite-badge]][2][![Docs][8]][1]
-
-[![PyPI][pypi-badge]][pypi-url][![Python versions][pyversions-badge]][pypi-url][![License][license-badge]][pypi-url]
 
 # HERE Map Widget for Jupyter
 
@@ -162,6 +160,9 @@ Unless otherwise noted in `LICENSE` files for specific directories, the [LICENSE
 <!-- readthedocs (pre-3.0 docs, kept for the later rebuild): [3]: https://here-map-widget-for-jupyter.readthedocs.io/en/latest/ecosystems.html -->
 [4]: https://github.com/heremaps/here-map-widget-for-jupyter/actions/workflows/main.yml/badge.svg
 [5]: https://github.com/heremaps/here-map-widget-for-jupyter/actions
+[codecov-py]: https://img.shields.io/codecov/c/github/heremaps/here-map-widget-for-jupyter?flag=python&label=py%20cov
+[codecov-js]: https://img.shields.io/codecov/c/github/heremaps/here-map-widget-for-jupyter?flag=js&label=js%20cov
+[codecov-url]: https://codecov.io/gh/heremaps/here-map-widget-for-jupyter
 [8]: https://img.shields.io/badge/docs-github%20pages-blue
 [pypi-badge]: https://img.shields.io/pypi/v/here-map-widget-for-jupyter.svg?logo=pypi
 [pyversions-badge]: https://img.shields.io/pypi/pyversions/here-map-widget-for-jupyter

@@ -28,6 +28,8 @@ workspace/
 build/docs/
 **/*.html
 .coverage
+coverage.xml
+coverage/
 
 # Local working directories/files
 local/
