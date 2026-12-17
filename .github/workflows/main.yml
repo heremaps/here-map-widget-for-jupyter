@@ -47,6 +47,16 @@ jobs:
       run: |
         coverage run -m pytest --ignore tests/browser
         coverage report -m
+        coverage xml
+
+    # Once per push to master, from one job of the matrix. https://github.com/codecov/codecov-action
+    - name: Upload coverage to Codecov
+      if: github.ref == 'refs/heads/master' && matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+      uses: codecov/codecov-action@v6
+      with:
+        files: ./coverage.xml
+        flags: unittests
+        token: ${{ secrets.CODECOV_TOKEN }}
 
     - name: Build the package (Only on Linux for saving time)
       if: matrix.os == 'ubuntu-latest'
