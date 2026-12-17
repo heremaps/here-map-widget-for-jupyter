@@ -1,27 +1,39 @@
 .idea/
 .vscode/
+.venv/
 venv/
+.python-version
 
 # Main module
 *.py[cod]
-here_map_widget/static/
-here_map_widget/nbextension/
-here_map_widget/labextension/
 
 # Package
 *.egg-info/
 dist/
+build/
 
 # OS X
 .DS_Store
 
-# Notebooks
-.ipynb_checkpoints/
+# Notebooks checkoints
+**/.ipynb_checkpoints/
 
-# Source javascript
-js/.yarn/
-js/dist/
-js/node_modules/
-js/.npmrc
-js/.yarnrc
-js/yarn.lock
+# Root dev tooling
+node_modules/
+package-lock.json
+uv.lock
+
+# JupyterLite/sphinx/coverage build output
+workspace/
+build/docs/
+**/*.html
+.coverage
+
+# Local working directories/files
+local/
+_*.md
+*.log
+
+# Local copy of the frontend module (for tools that refuse the .mjs extension); never commit it.
+src/here_map_widget/js/here_map.mjs.txt
+trace.zip

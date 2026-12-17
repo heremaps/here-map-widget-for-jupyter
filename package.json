@@ -1,0 +1,11 @@
+{
+  "name": "here-map-widget-for-jupyter-tests",
+  "private": true,
+  "scripts": {
+    "test:js": "node tests/js/run_tests.mjs",
+    "coverage:js": "c8 --reporter=text --reporter=html --include='src/here_map_widget/js/**/*.js' node tests/js/run_tests.mjs"
+  },
+  "devDependencies": {
+    "c8": "^10.1.3"
+  }
+}

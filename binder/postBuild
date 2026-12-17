@@ -1,2 +1,0 @@
-# Notebooks with extensions that auto-run code must be "trusted" to work the first time
-jupyter trust examples/*.ipynb
