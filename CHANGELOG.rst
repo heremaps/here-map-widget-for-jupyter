@@ -2,12 +2,18 @@ CHANGELOG
 =========
 
 
-here-map-widget-for-jupyter 3.0.0 (unreleased)
+here-map-widget-for-jupyter 3.0.1 (unreleased)
+----------------------------------------------
+
+- The package metadata declares the MIT license, and its description names marimo.
+- The README picture is shown on the PyPI page.
+
+here-map-widget-for-jupyter 3.0.0 (2026-12-17)
 ----------------------------------------------
 
 - Rewritten on `anywidget <https://anywidget.dev/>`_ and version 3.2 of the HERE Maps API for JavaScript, loaded
   from HERE's CDN. Earlier versions bundled version 3.1.
-- Runs in JupyterLab, Jupyter Notebook and JupyterLite (Pyodide and xeus-python kernels), on Python 3.11 to 3.15.
+- Runs in JupyterLab, JupyterLite (Pyodide and xeus-python kernels) and marimo, on Python 3.11 to 3.15.
 - The API key, and the OAuth credentials of the HERE platform, are read from a ``credentials.properties`` file or
   from environment variables.
 - Some 1.x classes and controls are removed or replaced.

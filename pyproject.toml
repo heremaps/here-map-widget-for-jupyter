@@ -7,9 +7,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "here-map-widget-for-jupyter"
-description = "A widget that enables you to use HERE Maps API for JavaScript in Jupyter Notebook."
+description = "Python widgets that show HERE maps in Jupyter and marimo notebooks, based on the HERE Maps API for JavaScript."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
 license-files = ["LICENSE"]
 authors = [
     { name = "HERE Europe B.V." },
@@ -155,7 +156,7 @@ combine-as-imports = true
 "tests/browser/marimo/*.py" = ["B018", "PLR1711"]
 
 [bumpver]
-current_version = "3.0.0"
+current_version = "3.0.1"
 version_pattern = "MAJOR.MINOR.PATCH[PYTAGNUM]"
 commit_message = "bump version {old_version} -> {new_version}"
 commit = true

@@ -18,12 +18,11 @@ The following are mandatory pre-release steps to bring the repository into a pro
 ## Release on PyPI
 
 - Create a new release in the GitHub UI by clicking on [Draft a new release](https://github.com/heremaps/here-map-widget-for-jupyter/releases/new) button, then update the tag version and release description.
-- Click on the `Publish release` button to release the [package on PyPI](https://pypi.org/project/here-map-widget-for-jupyter/).
+- Click on the `Publish release` button to release the [package on PyPI](https://pypi.org/project/here-map-widget-for-jupyter/). The workflow checks that the release tag is the package version (`3.0.0` or `v3.0.0`), builds with `python -m build`, runs `twine check` and uploads with the `PYPI_TOKEN` secret.
 - Once released verify that `pip install here-map-widget-for-jupyter` does indeed install the latest release.
 
 ## NPM
 
 From 3.0 on, the JavaScript of the widget ships inside the Python wheel (anywidget), so there is no NPM package to
 publish. `@here/map-widget-for-jupyter` stays at 1.1.3, for the 1.x JupyterLab extension. The GitHub release
-workflow still has a "Publish to NPM" step, which fails because the `js` folder is gone. It runs after the PyPI
-upload, so that failure does not affect the PyPI release.
+workflow publishes to PyPI only.
